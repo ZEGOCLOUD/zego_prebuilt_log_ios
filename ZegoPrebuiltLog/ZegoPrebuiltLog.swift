@@ -9,13 +9,13 @@ import Foundation
 import ZIPFoundation
 
 public final class ZegoPrebuiltLog : NSObject {
-    public static let shared = ZegoPrebuiltLog()
+    @objc public static let shared = ZegoPrebuiltLog()
     
-    public func write(_ content: String) {
+    @objc public func write(_ content: String) {
         LogManager.sharedInstance().write(content)
     }
     
-    public func zipLogFiles(_ destinationZipFileURL: URL? = nil) -> URL? {
+    @objc public func zipLogFiles(_ destinationZipFileURL: URL? = nil) -> URL? {
         var actualZipFileURL: URL? = nil
 
         if (destinationZipFileURL == nil) {
