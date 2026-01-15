@@ -71,7 +71,7 @@ static id _instance;
   
   // write first log of current process
   [self.dateFormatter setDateFormat:@"MMdd HH:mm:ss.SSS"];
-  NSString *firstLog = [NSString stringWithFormat:@"\n%@ ==========PROCESS_START==========\n", [self.dateFormatter stringFromDate:currentDate]];
+  NSString *firstLog = [NSString stringWithFormat:@"\n%@ ==========PROCESS_START (ver: %@)==========\n", [self.dateFormatter stringFromDate:currentDate], [self getVersionDesc]];
   NSData *dataToWrite = [firstLog dataUsingEncoding:NSUTF8StringEncoding];
   
   if (NULL == self.logFileHandle) {
@@ -197,6 +197,13 @@ static id _instance;
 - (void)_handleApplicationDidEnterBackground:(NSNotification *)notify {
     [self write:@"Did enter background."];
     [self flush];
+}
+
+- (NSString *)getVersionDesc {
+    NSDictionary *infoDict = [[NSBundle mainBundle] infoDictionary];
+    NSString *version = infoDict[@"CFBundleShortVersionString"];
+    NSString *build = infoDict[@"CFBundleVersion"];
+    return [NSString stringWithFormat:@"%@-%@", version ?: @"Undefined", build ?: @"Undefined"];
 }
 
 @end
